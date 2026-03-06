@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Full Quran</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+margin:0;
+padding:0;
+}
+
+header{
+background:#0a7c59;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:20px;
+}
+
+.surah{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.surah h2{
+color:#0a7c59;
+margin-bottom:15px;
+}
+
+.verse{
+margin-bottom:10px;
+line-height:1.7;
+}
+
+.arabic{
+font-size:22px;
+direction:rtl;
+font-family:"Amiri", serif;
+}
+
+.translation{
+color:#444;
+font-size:16px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+📖 Full Qur'an
+</header>
+
+<div class="container">
+
+{% for surah in surahs %}
+
+<div class="surah">
+
+<h2>
+Surah {{ surah.number }} -
+{{ surah.englishName }} ({{ surah.name }})
+</h2>
+
+{% for ayah in surah.ayahs %}
+
+<div class="verse">
+
+<div class="arabic">
+{{ ayah.text }}
+</div>
+
+<div class="translation">
+Verse {{ ayah.numberInSurah }}
+</div>
+
+</div>
+
+{% endfor %}<!DOCTYPE html>
+<html>
+<head>
+<title>Full Quran</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family: Arial;
+background:#f5f5f5;
+margin:0;
+padding:0;
+}
+
+header{
+background:#0a7c59;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+width:80%;
+margin:auto;
+padding:20px;
+}
+
+.surah{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:8px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.surah h2{
+color:#0a7c59;
+margin-bottom:15px;
+}
+
+.verse{
+margin-bottom:10px;
+line-height:1.7;
+padding-bottom:5px;
+border-bottom:1px solid #eee;
+}
+
+.arabic{
+font-size:24px;
+direction:rtl;
+font-family:"Amiri", serif;
+margin-bottom:5px;
+}
+
+.translation{
+color:#555;
+font-size:14px;
+}
+
+.loading{
+text-align:center;
+font-size:20px;
+padding:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+📖 Full Qur'an
+</header>
+
+<div class="container" id="quran">
+
+<div class="loading">
+Loading Qur'an...
+</div>
+
+</div>
+
+<script>
+
+async function loadQuran(){
+
+const container = document.getElementById("quran")
+
+try{
+
+const response = await fetch("http://127.0.0.1:5000/api/quran")
+const surahs = await response.json()
+
+container.innerHTML = ""
+
+surahs.forEach(surah => {
+
+let surahDiv = document.createElement("div")
+surahDiv.className = "surah"
+
+let title = document.createElement("h2")
+title.innerText = `Surah ${surah.number} - ${surah.englishName} (${surah.name})`
+
+surahDiv.appendChild(title)
+
+surah.ayahs.forEach(ayah => {
+
+let verseDiv = document.createElement("div")
+verseDiv.className = "verse"
+
+let arabic = document.createElement("div")
+arabic.className = "arabic"
+arabic.innerText = ayah.text
+
+let number = document.createElement("div")
+number.className = "translation"
+number.innerText = `Verse ${ayah.numberInSurah}`
+
+verseDiv.appendChild(arabic)
+verseDiv.appendChild(number)
+
+surahDiv.appendChild(verseDiv)
+
+})
+
+container.appendChild(surahDiv)
+
+})
+
+}catch(error){
+
+container.innerHTML = "Failed to load Qur'an."
+
+}
+
+}
+
+loadQuran()
+
+</script>
+
+</body>
+</html>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
